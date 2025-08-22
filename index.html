@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Pra Bibi Linda</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: pink; /* fundo rosa */
+      overflow: hidden; /* evita scroll com os corações */
+      position: relative;
+    }
+
+    /* animação dos corações */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .mensagem {
+      background: url("minha foto.jpg") no-repeat center center; /* foto atrás do texto */
+      background-size: contain; /* mantém proporção da imagem */
+      padding: 40px;
+      border-radius: 15px;
+      font-size: 26px;
+      line-height: 1.8;
+      color: white;
+      max-width: 700px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 1; /* para ficar acima dos corações */
+    }
+
+    .mensagem p {
+      margin: 10px 0;
+    }
+
+    .btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 12px 25px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      background-color: #ff4d6d;
+      border: none;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #ff1f4b;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mensagem -->
+  <div class="mensagem">
+    <p>Meu amor eu sei que eu te falo isso todos os dias mas</p>
+    <p>você é linda.<br>
+    você é importante.<br>
+    você é perfeita.<br>
+    você é suficiente.<br>
+    você é incrível.<br>
+    você é maravilhosa.<br><br>
+    <strong>e eu te amo para um caralho, meu sonho de mulher ❤️</strong></p>
+    
+    <!-- Nova frase -->
+    <p>Espero que seu dia seja perfeito igual a você, minha deusa 🌸</p>
+
+    <a href="https://www.youtube.com/watch?v=LjhCEhWiKXk" target="_blank" class="btn">🎶 Ouvir a música</a>
+  </div>
+
+  <!-- Corações caindo -->
+  <script>
+    const colors = ["#ff4d6d", "#ff1f4b", "#ff6699", "#ff99aa"];
+    const heartsCount = 50; // quantidade de corações
+    for(let i = 0; i < heartsCount; i++){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw"; // posição horizontal aleatória
+      heart.style.animationDuration = 3 + Math.random() * 5 + "s"; // velocidade aleatória
+      heart.style.fontSize = 15 + Math.random() * 30 + "px"; // tamanho aleatório
+      heart.style.color = colors[Math.floor(Math.random()*colors.length)]; // cor aleatória
+      heart.style.opacity = Math.random(); // opacidade variada
+      heart.innerHTML = "❤️";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
